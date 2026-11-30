@@ -38,9 +38,7 @@ trait EnumTranslatable
      */
     protected static function getTranslationNamespace(): ?string
     {
-        $resolver = resolve(config('laravel-enums.namespace_resolver'));
-
-        return $resolver->resolve(static::class);
+        return resolve('laravel-enums.namespace_resolver')->resolve(static::class);
     }
 
     /**
