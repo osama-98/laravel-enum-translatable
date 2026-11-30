@@ -23,8 +23,9 @@ class TranslationNamespaceResolver
     protected function resolveModuleNamespace(string $enumClass): ?string
     {
         // Default implementation for nWidart/laravel-modules
-        // Pattern: Modules\{ModuleName}\...
-        if (preg_match('/\\\\Modules\\\\([^\\\\]+)\\\\/', $enumClass, $matches)) {
+        // Pattern: Modules\{ModuleName}\...  (with or without a leading backslash,
+        // since ::class returns the name without one).
+        if (preg_match('/(?:^|\\\\)Modules\\\\([^\\\\]+)\\\\/', $enumClass, $matches)) {
             return strtolower($matches[1]);
         }
 

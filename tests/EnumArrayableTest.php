@@ -226,3 +226,8 @@ it('matches int backed enum values as text', function () {
     expect(PriorityEnum::matching('2'))->toBe([2 => PriorityEnum::HIGH])
         ->and(PriorityEnum::notMatching('*'))->toBe([]);
 });
+
+it('matches numeric strings in only() and except() on an int backed enum', function () {
+    expect(PriorityEnum::only(['1', '2']))->toBe([1 => PriorityEnum::LOW, 2 => PriorityEnum::HIGH])
+        ->and(PriorityEnum::except(['1', '2']))->toBe([0 => PriorityEnum::NONE]);
+});

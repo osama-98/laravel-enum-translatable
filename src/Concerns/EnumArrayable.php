@@ -47,8 +47,8 @@ trait EnumArrayable
     {
         $cases = self::cases();
         if (! is_null($except)) {
-            $except = Arr::map(Arr::wrap($except), fn ($value) => $value instanceof BackedEnum ? $value->value : $value);
-            $cases = Arr::where($cases, fn ($case) => ! in_array($case->value, $except));
+            $except = Arr::map(Arr::wrap($except), fn ($value) => self::toComparable($value));
+            $cases = Arr::where($cases, fn ($case) => ! in_array((string) $case->value, $except, true));
         }
 
         // This will throw an exception if the cases array is empty:
@@ -63,9 +63,9 @@ trait EnumArrayable
      */
     public static function only(array $values): array
     {
-        $normalized = Arr::map($values, fn ($value) => $value instanceof BackedEnum ? $value->value : $value);
+        $normalized = Arr::map($values, fn ($value) => self::toComparable($value));
 
-        return Arr::where(self::cases(), fn ($case) => in_array($case->value, $normalized));
+        return Arr::where(self::cases(), fn ($case) => in_array((string) $case->value, $normalized, true));
     }
 
     /**
@@ -75,9 +75,9 @@ trait EnumArrayable
      */
     public static function except(array $values): array
     {
-        $normalized = Arr::map($values, fn ($value) => $value instanceof BackedEnum ? $value->value : $value);
+        $normalized = Arr::map($values, fn ($value) => self::toComparable($value));
 
-        return Arr::where(self::cases(), fn ($case) => ! in_array($case->value, $normalized));
+        return Arr::where(self::cases(), fn ($case) => ! in_array((string) $case->value, $normalized, true));
     }
 
     /**

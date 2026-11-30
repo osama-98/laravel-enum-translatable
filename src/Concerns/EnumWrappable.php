@@ -24,15 +24,19 @@ trait EnumWrappable
     }
 
     /**
+     * Normalize a backing value or enum instance to a string for comparison.
+     */
+    protected static function toComparable(BackedEnum|int|string $value): string
+    {
+        return (string) ($value instanceof BackedEnum ? $value->value : $value);
+    }
+
+    /**
      * Check if the current enum instance matches the given enum or backing value.
      */
     public function is(BackedEnum|int|string $value): bool
     {
-        if ($value instanceof BackedEnum) {
-            return $this === $value;
-        }
-
-        return $this->value === $value;
+        return (string) $this->value === static::toComparable($value);
     }
 
     /**

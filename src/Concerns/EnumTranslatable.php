@@ -81,10 +81,10 @@ trait EnumTranslatable
      */
     public function allTrans(): array
     {
-        return array_reduce(config('laravel-enums.supported_locales'), function ($result, $locale) {
+        return array_reduce(config('laravel-enums.supported_locales', []), function ($result, $locale) {
             $result[$locale] = $this->trans($locale);
 
             return $result;
-        });
+        }, []);
     }
 }

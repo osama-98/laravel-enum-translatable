@@ -173,3 +173,15 @@ it('compares an int backed enum with integer values', function () {
         ->and(PriorityEnum::NONE->isNot(0))->toBeFalse()
         ->and(PriorityEnum::HIGH->isAny([0, 2]))->toBeTrue();
 });
+
+it('matches a numeric string against an int backed enum', function () {
+    expect(PriorityEnum::LOW->is('1'))->toBeTrue()
+        ->and(PriorityEnum::LOW->isNot('1'))->toBeFalse()
+        ->and(PriorityEnum::HIGH->isAny(['0', '2']))->toBeTrue();
+});
+
+it('matches by value across different enum classes', function () {
+    // Consistent with wrap() and only(), is() compares by backing value.
+    expect(SimpleEnum::FIRST->is(MirrorEnum::FIRST))->toBeTrue()
+        ->and(SimpleEnum::FIRST->is(MirrorEnum::SECOND))->toBeFalse();
+});
