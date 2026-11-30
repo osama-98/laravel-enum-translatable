@@ -190,3 +190,9 @@ it('can get all translations for all enum cases', function () {
             'es' => 'Publicado',
         ]);
 });
+
+it('returns an empty array from allTrans when no locales are configured', function () {
+    config()->set('laravel-enums.supported_locales', []);
+
+    expect(TestStatusEnum::DRAFT->allTrans())->toBe([]);
+});
