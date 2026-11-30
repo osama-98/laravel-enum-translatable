@@ -1,14 +1,31 @@
 # Changelog
 
+## 2.6.0 - 2026-11-30
+
+### Bug fixes
+
+- **`allTrans()`** no longer throws when `supported_locales` is empty; it now returns an empty array instead of `null`.
+- **Module namespace resolver** — `TranslationNamespaceResolver` now matches `Modules\{Name}\...` class names with or without a leading backslash, so nWidart module translations resolve correctly (previously they silently fell back to the default namespace).
+
+### Changes
+
+- **Unified value comparison.** `is()`, `isNot()`, `isAny()`, `only()`, `except()` and `randomCase()` now share a single comparison rule based on the backing value. `is('1')` now matches an integer-backed case `1`, and loose-comparison pitfalls (e.g. `'1e1' == '10'`) are avoided.
+  - **Behavior change:** `is()` now compares by backing value, so it matches an equal value regardless of the enum class it came from. Previously `is()` returned `false` when the argument was an instance of a different enum class. This aligns `is()` with `wrap()` and `only()`, which already matched by value.
+  
+
+**Full Changelog:** https://github.com/osama-98/laravel-enum-translatable/compare/2.5.1...2.6.0
+
 ## 2.5.1 - 2026-11-10
 
 Fixed
 
 - trans() with a $context now falls back to the raw enum value when that translation is missing, instead of returning the untranslated key.
+  
   - Before: Status::PENDING->trans(context: 'description') → 'enums.statuses.pending_description'
   - After: Status::PENDING->trans(context: 'description') → 'pending'
   
 - trans() now behaves the same with or without a context, as the README already describes.
+  
 
 Upgrade note
 
