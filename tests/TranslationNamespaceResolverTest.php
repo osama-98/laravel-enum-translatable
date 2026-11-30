@@ -33,3 +33,12 @@ it('returns null for a non-module class when modular support is enabled', functi
 
     expect($resolver->resolve('App\\Enums\\OrderStatusEnum'))->toBeNull();
 });
+
+it('binds the namespace resolver as a shared singleton', function () {
+    $first = resolve('laravel-enums.namespace_resolver');
+    $second = resolve('laravel-enums.namespace_resolver');
+
+    expect($first)
+        ->toBeInstanceOf(TranslationNamespaceResolver::class)
+        ->toBe($second);
+});
