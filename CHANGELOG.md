@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.1 - 2026-12-14
+
+### What's Changed
+
+* Quality/infra: drop unused dependency, dedupe config merge, cache resolver, test Laravel 13 by @osama-98 in https://github.com/osama-98/laravel-enum-translatable/pull/18
+
+**Full Changelog**: https://github.com/osama-98/laravel-enum-translatable/compare/2.6.0...2.6.1
+
 ## 2.6.0 - 2026-11-30
 
 ### Bug fixes
@@ -74,8 +82,8 @@ Upgrade note
 
 ### What's Changed
 
-* chore(deps): bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/osama-98/laravel-enum-translatable/pull/13
-* [FIX] Issues with using rtrim function by @devhammed in https://github.com/osama-98/laravel-enum-translatable/pull/14
+* chore(deps): bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/osama-98/laravel-enum-translatable/pull/13
+* \[FIX\] Issues with using rtrim function by @devhammed in https://github.com/osama-98/laravel-enum-translatable/pull/14
 
 **Full Changelog**: https://github.com/osama-98/laravel-enum-translatable/compare/2.2.1...2.3
 
@@ -161,12 +169,12 @@ Return the enum name as a fallback instead of dotted notation translation path
 
 ### What's Changed
 
-* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/osama-98/laravel-enum-translatable/pull/2
-* Bump actions/checkout from 4 to 6 by @dependabot[bot] in https://github.com/osama-98/laravel-enum-translatable/pull/5
-* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot[bot] in https://github.com/osama-98/laravel-enum-translatable/pull/4
+* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/osama-98/laravel-enum-translatable/pull/2
+* Bump actions/checkout from 4 to 6 by @dependabot\[bot\] in https://github.com/osama-98/laravel-enum-translatable/pull/5
+* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot\[bot\] in https://github.com/osama-98/laravel-enum-translatable/pull/4
 
 ### New Contributors
 
-* @dependabot[bot] made their first contribution in https://github.com/osama-98/laravel-enum-translatable/pull/2
+* @dependabot\[bot\] made their first contribution in https://github.com/osama-98/laravel-enum-translatable/pull/2
 
 **Full Changelog**: https://github.com/osama-98/laravel-enum-translatable/commits/1.0.0
